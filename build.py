@@ -3,6 +3,8 @@ OUT = pathlib.Path(sys.argv[1])
 CSSV = hashlib.md5((OUT/"style.css").read_bytes()).hexdigest()[:8]
 JSV = hashlib.md5((OUT/"lang.js").read_bytes()).hexdigest()[:8]
 UPDATED_FR = "24 novembre 2026"; UPDATED_EN = "November 24, 2026"
+# The privacy page has its own date: it follows the app more often than the terms do.
+PRIV_UPDATED_FR = "30 novembre 2026"; PRIV_UPDATED_EN = "November 30, 2026"
 # The /go page: a share link's click, counted at PostHog (EU, no cookie) before the App Store.
 POSTHOG_KEY = "phc_oCD946SSkJ4tAKrkd6mvr7YiN2otQcJM7UCzpSbLipkP"   # project 331963 (EU); empty = clicks are not counted
 POSTHOG_HOST = "https://eu.i.posthog.com"
@@ -125,8 +127,8 @@ index = head("Sweaty · Le party game qui fait suer", "Sweaty · The party game 
 </section>
 ''' + FOOT
 
-def doc(t_fr, t_en, h_fr, h_en, body_fr, body_en, dated=True):
-    sub = F(f"Dernière mise à jour : {UPDATED_FR}", f"Last updated: {UPDATED_EN}", "p") if dated else F("On répond à chaque message.","We answer every message.","p")
+def doc(t_fr, t_en, h_fr, h_en, body_fr, body_en, dated=True, updated=(UPDATED_FR, UPDATED_EN)):
+    sub = F(f"Dernière mise à jour : {updated[0]}", f"Last updated: {updated[1]}", "p") if dated else F("On répond à chaque message.","We answer every message.","p")
     return head(t_fr, t_en, h_fr, h_en) + f'''<header class="doc-head">
   {bar()}
   <div class="wrap"><h1>{F(h_fr,h_en)}</h1>{sub}</div>
@@ -181,7 +183,7 @@ PRIV_FR = f'''
 <ul>
 <li>les prénoms des joueurs que tu saisis et leurs photos ;</li>
 <li>le gage que tu écris pour le dernier, si tu en choisis un ;</li>
-<li>les films des défis et du gage, si tu en tournes : ils sont gardés le temps de la soirée, puis effacés quand une nouvelle partie commence ;</li>
+<li>les films des défis et du gage, si tu en tournes : ils sont gardés le temps de la soirée, pour que tu puisses les partager à la fin de chaque partie, puis effacés quand tu relances l'app ; au fil des parties, seuls les plus récents sont conservés ;</li>
 <li>tes réglages, ta séance Custom, tes records et l'avancement de tes parties.</li>
 </ul>
 <p>Ces données ne sont jamais envoyées sur nos serveurs. Nous n'en avons d'ailleurs pas. Elles restent sur l'appareil jusqu'à ce que tu retires un joueur, que tu changes une photo ou que tu supprimes l'app.</p>
@@ -191,12 +193,12 @@ PRIV_FR = f'''
 <p>Le paiement est géré par Apple. Nous ne voyons jamais tes coordonnées bancaires ni ton identifiant Apple.</p>
 <p>Pour vérifier si ton abonnement est actif, l'app utilise RevenueCat, un prestataire de gestion d'abonnements. RevenueCat reçoit un identifiant aléatoire créé par l'app, sans lien avec ton nom, ainsi que l'historique de tes achats dans Sweaty, ton pays de boutique et des informations techniques comme la version de l'app et du système. Ces données servent uniquement à activer ce que tu as acheté et à restaurer tes achats. La politique de RevenueCat se trouve sur <a href="https://www.revenuecat.com/privacy">revenuecat.com/privacy</a>.</p>
 <h2>Statistiques d'utilisation</h2>
-<p>Pour savoir ce qui est joué et améliorer le jeu, l'app envoie des événements à PostHog, un outil de mesure hébergé dans l'Union européenne : ouverture et mise en arrière-plan de l'app, table prête (nombre de joueurs), partie lancée, prolongée, quittée ou terminée (niveau, nombre de cartes, nombre de joueurs, durée, gage choisi ou non), chaque carte jouée ou passée (le défi, son type, son issue et sa place dans la partie), défi filmé, résultat partagé, écran d'abonnement affiché et ce qui y est choisi, demande d'avis affichée, app ouverte depuis un de nos liens. Ces événements portent le même identifiant aléatoire que RevenueCat, la version de l'app et du système, la langue et le pays approximatif déduit de l'adresse IP. Ils ne contiennent jamais de prénom, de photo, de film ni le texte du gage, et aucun identifiant publicitaire n'est lu. La politique de PostHog se trouve sur <a href="https://posthog.com/privacy">posthog.com/privacy</a>.</p>
-<p>Quand tu ouvres un lien sweatygame.com/go, par exemple depuis Instagram ou TikTok, cette page enregistre le clic (la source du lien et le pays approximatif), sans cookie, puis t'envoie vers l'App Store.</p>
+<p>Pour savoir ce qui est joué et améliorer le jeu, l'app envoie des événements à PostHog, un outil de mesure hébergé dans l'Union européenne : ouverture et mise en arrière-plan de l'app, table prête (nombre de joueurs), partie lancée, prolongée, quittée ou terminée (niveau, nombre de cartes, nombre de joueurs, durée, gage choisi ou non), chaque carte jouée ou passée (le défi, son type, son issue et sa place dans la partie), défi filmé, résultat partagé (ce qui est partagé et l'app choisie pour l'envoyer), écran d'abonnement affiché et ce qui y est choisi, demande d'avis affichée, app ouverte depuis un de nos liens. Ces événements portent le même identifiant aléatoire que RevenueCat, la version de l'app et du système, la langue et le pays approximatif déduit de l'adresse IP. Ils ne contiennent jamais de prénom, de photo, de film ni le texte du gage, et aucun identifiant publicitaire n'est lu. La politique de PostHog se trouve sur <a href="https://posthog.com/privacy">posthog.com/privacy</a>.</p>
+<p>Quand tu ouvres un lien sweatygame.com/go, par exemple depuis Instagram, TikTok ou un partage reçu, cette page enregistre le clic (la source du lien et le pays approximatif), sans cookie, puis t'envoie vers l'App Store.</p>
 <h2>Mises à jour de l'app</h2>
 <p>Au lancement, l'app demande à Expo, le service qui distribue ses mises à jour, s'il en existe une nouvelle. Cette demande ne contient que des informations techniques (version de l'app, système) et ton adresse IP, comme toute connexion. La politique d'Expo se trouve sur <a href="https://expo.dev/privacy">expo.dev/privacy</a>.</p>
 <h2>Partage</h2>
-<p>Quand tu appuies sur Partager, l'image de fin de partie ou le film choisi est transmis à l'app que tu choisis, par exemple Instagram ou Messages. Pour ouvrir l'éditeur de story d'Instagram, Sweaty lui transmet aussi son identifiant d'application Meta, rien qui te concerne. Rien n'est partagé sans ton geste. L'image et les films peuvent montrer les prénoms, les photos et les visages des joueurs : demande-leur leur accord avant de publier. Ce que devient le contenu ensuite dépend de la politique de l'app qui le reçoit.</p>
+<p>Quand tu appuies sur Partager, l'image de fin de partie ou le film choisi est transmis à l'app que tu choisis, par exemple Instagram ou Messages. Quand le partage passe par la feuille de partage d'iOS, une courte phrase et un lien sweatygame.com/go l'accompagnent : ce lien indique seulement ce qui est partagé (l'image, le film d'un défi ou celui du gage), rien qui te concerne. Pour ouvrir l'éditeur de story d'Instagram, Sweaty lui transmet aussi son identifiant d'application Meta, rien qui te concerne non plus. Rien n'est partagé sans ton geste. L'image et les films peuvent montrer les prénoms, les photos et les visages des joueurs : demande-leur leur accord avant de publier. Ce que devient le contenu ensuite dépend de la politique de l'app qui le reçoit.</p>
 <h2>Avis sur l'App Store</h2>
 <p>Après certaines parties, l'app peut demander à iOS d'afficher la fenêtre d'avis de l'App Store. C'est Apple qui décide de l'afficher et qui reçoit ta note ; nous ne voyons ni si elle s'affiche ni ce que tu réponds.</p>
 <h2>Ce que nous ne faisons pas</h2>
@@ -225,7 +227,7 @@ PRIV_EN = f'''
 <ul>
 <li>the player names you type in and their photos;</li>
 <li>the forfeit you write for last place, if you pick one;</li>
-<li>videos of challenges and of the forfeit, if you film any: they are kept for the evening, then erased when a new game starts;</li>
+<li>videos of challenges and of the forfeit, if you film any: they are kept for the evening, so you can share them at the end of each game, then erased the next time you launch the app; as games go by, only the most recent ones are kept;</li>
 <li>your settings, your Custom session, your records and game progress.</li>
 </ul>
 <p>This data is never sent to our servers. We don't run any. It stays on the device until you remove a player, change a photo or delete the app.</p>
@@ -235,12 +237,12 @@ PRIV_EN = f'''
 <p>Payment is handled by Apple. We never see your payment details or your Apple ID.</p>
 <p>To check whether your subscription is active, the app uses RevenueCat, a subscription management provider. RevenueCat receives a random identifier created by the app, not linked to your name, along with your Sweaty purchase history, your store country and technical details such as app and OS version. This data is used only to unlock what you bought and to restore purchases. RevenueCat's policy is at <a href="https://www.revenuecat.com/privacy">revenuecat.com/privacy</a>.</p>
 <h2>Usage statistics</h2>
-<p>To know what gets played and improve the game, the app sends events to PostHog, an analytics service hosted in the European Union: app opened and backgrounded, table ready (number of players), game started, extended, quit or finished (level, number of cards, number of players, duration, whether a forfeit was picked), each card played or skipped (the challenge, its type, its outcome and its place in the game), challenge filmed, result shared, subscription screen shown and what is picked on it, rating prompt shown, app opened from one of our links. These events carry the same random identifier as RevenueCat, the app and OS version, the language and an approximate country derived from the IP address. They never contain a name, a photo, a video or the text of the forfeit, and no advertising identifier is read. PostHog's policy is at <a href="https://posthog.com/privacy">posthog.com/privacy</a>.</p>
-<p>When you open a sweatygame.com/go link, for example from Instagram or TikTok, that page records the click (the link's source and an approximate country), without cookies, then sends you to the App Store.</p>
+<p>To know what gets played and improve the game, the app sends events to PostHog, an analytics service hosted in the European Union: app opened and backgrounded, table ready (number of players), game started, extended, quit or finished (level, number of cards, number of players, duration, whether a forfeit was picked), each card played or skipped (the challenge, its type, its outcome and its place in the game), challenge filmed, result shared (what is shared and the app picked to send it), subscription screen shown and what is picked on it, rating prompt shown, app opened from one of our links. These events carry the same random identifier as RevenueCat, the app and OS version, the language and an approximate country derived from the IP address. They never contain a name, a photo, a video or the text of the forfeit, and no advertising identifier is read. PostHog's policy is at <a href="https://posthog.com/privacy">posthog.com/privacy</a>.</p>
+<p>When you open a sweatygame.com/go link, for example from Instagram, TikTok or a share you received, that page records the click (the link's source and an approximate country), without cookies, then sends you to the App Store.</p>
 <h2>App updates</h2>
 <p>At launch, the app asks Expo, the service that delivers its updates, whether a new one is available. This request contains only technical details (app version, operating system) and your IP address, as any connection does. Expo's policy is at <a href="https://expo.dev/privacy">expo.dev/privacy</a>.</p>
 <h2>Sharing</h2>
-<p>When you tap Share, the end-of-game image or the video you pick is handed to the app you choose, such as Instagram or Messages. To open Instagram's story editor, Sweaty also passes it Sweaty's Meta app identifier, nothing about you. Nothing is shared without your action. The image and videos can show the players' names, photos and faces: ask them before you post. What happens to the content next is governed by the receiving app's policy.</p>
+<p>When you tap Share, the end-of-game image or the video you pick is handed to the app you choose, such as Instagram or Messages. When the share goes through the iOS share sheet, a short line and a sweatygame.com/go link go with it: the link only says what is shared (the image, a challenge video or the forfeit video), nothing about you. To open Instagram's story editor, Sweaty also passes it Sweaty's Meta app identifier, nothing about you either. Nothing is shared without your action. The image and videos can show the players' names, photos and faces: ask them before you post. What happens to the content next is governed by the receiving app's policy.</p>
 <h2>App Store ratings</h2>
 <p>After some games, the app may ask iOS to show the App Store rating prompt. Apple decides whether it appears and receives your rating; we never see whether it showed or what you answered.</p>
 <h2>What we don't do</h2>
@@ -339,7 +341,7 @@ SUP_FR = f'''
 {qa("Comment on joue ?","Ajoute les joueurs, choisis un niveau, de Tranquille à Brutal, ou compose ta séance avec Custom, et pose le téléphone là où tout le monde le voit. Une carte tombe : solo, face-à-face, record ou tous ensemble. On joue, le téléphone compte les points, et le podium tombe à la fin.")}
 {qa("Combien de joueurs ?","De 2 à 10, sur un seul téléphone. Pas besoin que chacun installe l'app.")}
 {qa("Faut-il du matériel ?","Non. Un peu de place suffit. Certains défis utilisent un mur ou une chaise.")}
-{qa("Où vont les photos et les films des joueurs ?","Ils restent sur ton téléphone. Rien n'est envoyé sur internet, sauf si tu partages toi-même l'image de fin de partie ou un film. Les films sont effacés quand une nouvelle partie commence.")}
+{qa("Où vont les photos et les films des joueurs ?","Ils restent sur ton téléphone. Rien n'est envoyé sur internet, sauf si tu partages toi-même l'image de fin de partie ou un film. Les films sont gardés le temps de la soirée, puis effacés quand tu relances l'app.")}
 {qa("J'ai changé de téléphone, comment récupérer mon abonnement ?","Ouvre l’écran d’abonnement et touche « Restaurer un achat », avec le même identifiant Apple que pour l'achat.")}
 {qa("Comment résilier mon abonnement ?","Sur ton iPhone : Réglages, puis ton nom, puis Abonnements, puis Sweaty. Résilie au moins 24 heures avant le renouvellement.")}
 {qa("Comment obtenir un remboursement ?","Les paiements passent par Apple. Fais ta demande sur reportaproblem.apple.com.")}
@@ -355,7 +357,7 @@ SUP_EN = f'''
 {qa("How do you play?","Add the players, pick a level, from Easy to Brutal, or build your own session with Custom, and set the phone where everyone can see it. A card comes up: solo, face-off, record or all together. You play, the phone keeps score, and the podium comes at the end.")}
 {qa("How many players?","From 2 to 10, on a single phone. Nobody else needs to install the app.")}
 {qa("Do I need any equipment?","No. A bit of room is enough. Some challenges use a wall or a chair.")}
-{qa("Where do player photos and videos go?","They stay on your phone. Nothing is uploaded, unless you share the end-of-game image or a video yourself. Videos are erased when a new game starts.")}
+{qa("Where do player photos and videos go?","They stay on your phone. Nothing is uploaded, unless you share the end-of-game image or a video yourself. Videos are kept for the evening, then erased the next time you launch the app.")}
 {qa("I got a new phone. How do I get my subscription back?","Open the subscription screen and tap “Restore a purchase”, signed in with the Apple ID you bought with.")}
 {qa("How do I cancel my subscription?","On your iPhone: Settings, then your name, then Subscriptions, then Sweaty. Cancel at least 24 hours before renewal.")}
 {qa("How do I get a refund?","Payments go through Apple. Request one at reportaproblem.apple.com.")}
@@ -393,7 +395,7 @@ pages = {
  "go.html": go,
  "instagram.html": go_page('instagram'),
  "tiktok.html": go_page('tiktok'),
- "privacy.html": doc("Sweaty · Confidentialité","Sweaty · Privacy Policy","Politique de confidentialité","Privacy Policy",PRIV_FR,PRIV_EN),
+ "privacy.html": doc("Sweaty · Confidentialité","Sweaty · Privacy Policy","Politique de confidentialité","Privacy Policy",PRIV_FR,PRIV_EN,updated=(PRIV_UPDATED_FR, PRIV_UPDATED_EN)),
  "terms.html": doc("Sweaty · Conditions d'utilisation","Sweaty · Terms of Use","Conditions d'utilisation","Terms of Use",TERMS_FR,TERMS_EN),
  "support.html": doc("Sweaty · Aide et contact","Sweaty · Support","Aide et contact","Support",SUP_FR,SUP_EN,dated=False),
 }
