@@ -2,7 +2,7 @@ import sys, pathlib, hashlib, json
 OUT = pathlib.Path(sys.argv[1])
 CSSV = hashlib.md5((OUT/"style.css").read_bytes()).hexdigest()[:8]
 JSV = hashlib.md5((OUT/"lang.js").read_bytes()).hexdigest()[:8]
-UPDATED_FR = "24 novembre 2026"; UPDATED_EN = "November 24, 2026"
+UPDATED_FR = "1er décembre 2026"; UPDATED_EN = "December 1, 2026"
 # The privacy page has its own date: it follows the app more often than the terms do.
 PRIV_UPDATED_FR = "30 novembre 2026"; PRIV_UPDATED_EN = "November 30, 2026"
 # The /go page: a share link's click, counted at PostHog (EU, no cookie) before the App Store.
@@ -82,7 +82,7 @@ HOME_SCRIPT = r'''<script>
 '''
 
 # ---------------- index ----------------
-index = head("Sweaty · Le party game qui fait suer", "Sweaty · The party game that makes you sweat",
+index = head("Sweaty · Le jeu de sport entre amis", "Sweaty · The fitness game for friends",
              "Des défis sportifs entre potes, sur un seul téléphone. 2 à 10 joueurs.", "Workout dares with friends, on a single phone. 2 to 10 players.", home=True) + f'''
 <header class="hero">
   <picture>
@@ -91,7 +91,7 @@ index = head("Sweaty · Le party game qui fait suer", "Sweaty · The party game 
   </picture>
   {bar()}
   <div class="wrap hero-copy">
-    <h1 class="display">{F('Le party game qui fait <span class="neon">suer.</span>','The party game that makes you <span class="neon">sweat.</span>')}</h1>
+    <h1 class="display">{F('Le jeu de sport entre <span class="neon">amis.</span>','The fitness game for <span class="neon">friends.</span>')}</h1>
     <p class="lead">{F("Un seul téléphone · 2 à 10 joueurs","One phone · 2–10 players")}</p>
     {store()}
   </div>
@@ -99,10 +99,10 @@ index = head("Sweaty · Le party game qui fait suer", "Sweaty · The party game 
 
 <section class="band ink">
   <div class="wrap">
-    <h2 class="display">{F('<span class="nw">Une soirée.</span> <span class="neon nw">Un gagnant.</span>','<span class="nw">One night.</span> <span class="neon nw">One winner.</span>')}</h2>
+    <h2 class="display">{F('<span class="nw">Une partie.</span> <span class="neon nw">Un gagnant.</span>','<span class="nw">One game.</span> <span class="neon nw">One winner.</span>')}</h2>
     <p class="sub">{F("Une carte tombe, tu la joues devant tout le monde, le téléphone compte les points. Face-à-face, records, tenues où le premier qui craque a perdu.","A card comes up, you play it in front of everyone, the phone keeps score. Face-offs, records, holds where the first to crack loses.")}</p>
-    <div class="gallery" data-l="fr"><figure class="tile"><figcaption><b class="display">Bats le<br><span class="neon">record.</span></b><span class="cap">Toute la table y passe</span></figcaption><div class="phone"><img src="img/cap3-fr-4.jpg" alt="Record de squats : Hugo en fait 14, meilleur score pour l’instant, à Mia de jouer" width="620" height="1348" loading="lazy"></div></figure><figure class="tile"><figcaption><b class="display">Le gagnant<br>prend <span class="neon">tout.</span></b><span class="cap">Le podium à partager en story</span></figcaption><div class="phone"><img src="img/cap3-fr-5.jpg" alt="Podium de fin de partie : Sam gagne avec 7 points" width="620" height="1348" loading="lazy"></div></figure><figure class="tile"><figcaption><b class="display">De tranquille<br>à <span class="neon">brutal.</span></b><span class="cap">Choisis ton niveau</span></figcaption><div class="phone"><img src="img/cap3-fr-6.jpg" alt="Accueil de Sweaty : les joueurs et le niveau Brutal" width="620" height="1348" loading="lazy"></div></figure><figure class="tile"><figcaption><b class="display">Plus de 230 défis.<br><span class="neon">Zéro excuse.</span></b><span class="cap">Ou compose ta propre séance</span></figcaption><div class="phone"><img src="img/cap3-fr-7.jpg" alt="Ta séance : six exercices choisis, squats, gainage latéral, jumping jacks et coups de poing cochés" width="620" height="1348" loading="lazy"></div></figure></div>
-    <div class="gallery" data-l="en"><figure class="tile"><figcaption><b class="display">Beat the<br><span class="neon">record.</span></b><span class="cap">The whole table takes a turn</span></figcaption><div class="phone"><img src="img/cap3-en-4.jpg" alt="Squat record: Hugo does 14, best so far, Mia is up next" width="620" height="1348" loading="lazy"></div></figure><figure class="tile"><figcaption><b class="display">Winner<br>takes <span class="neon">all.</span></b><span class="cap">Share the podium to your story</span></figcaption><div class="phone"><img src="img/cap3-en-5.jpg" alt="End-of-game podium: Sam wins with 7 points" width="620" height="1348" loading="lazy"></div></figure><figure class="tile"><figcaption><b class="display">From easy<br>to <span class="neon">brutal.</span></b><span class="cap">Pick your level</span></figcaption><div class="phone"><img src="img/cap3-en-6.jpg" alt="Sweaty home: the players and the Brutal level" width="620" height="1348" loading="lazy"></div></figure><figure class="tile"><figcaption><b class="display">230+ dares.<br><span class="neon">Zero excuses.</span></b><span class="cap">Or build your own session</span></figcaption><div class="phone"><img src="img/cap3-en-7.jpg" alt="Your session: six picked exercises, squats, side plank, jumping jacks and punches ticked" width="620" height="1348" loading="lazy"></div></figure></div>
+    <div class="gallery" data-l="fr"><figure class="tile"><figcaption><b class="display">Bats le<br><span class="neon">record.</span></b><span class="cap">Toute la table y passe</span></figcaption><div class="phone"><img src="img/cap3-fr-4.jpg" alt="Record de squats : Hugo en fait 14, meilleur score pour l’instant, à Mia de jouer" width="620" height="1348" loading="lazy"></div></figure><figure class="tile"><figcaption><b class="display">Le gagnant<br>prend <span class="neon">tout.</span></b><span class="cap">Le podium à partager en story</span></figcaption><div class="phone"><img src="img/cap3-fr-5.jpg" alt="Podium de fin de partie : Sam gagne avec 7 points" width="620" height="1348" loading="lazy"></div></figure><figure class="tile"><figcaption><b class="display">De tranquille<br>à <span class="neon">brutal.</span></b><span class="cap">Choisis ton niveau</span></figcaption><div class="phone"><img src="img/cap4-fr-6.jpg" alt="Accueil de Sweaty, onglet Classique : les joueurs et le niveau Brutal" width="620" height="1348" loading="lazy"></div></figure><figure class="tile"><figcaption><b class="display">Plus de 230 défis.<br><span class="neon">Zéro excuse.</span></b><span class="cap">Ou compose ta propre séance</span></figcaption><div class="phone"><img src="img/cap4-fr-7.jpg" alt="Accueil de Sweaty, onglet Custom : les exercices à choisir, squats et gainage latéral cochés" width="620" height="1348" loading="lazy"></div></figure></div>
+    <div class="gallery" data-l="en"><figure class="tile"><figcaption><b class="display">Beat the<br><span class="neon">record.</span></b><span class="cap">The whole table takes a turn</span></figcaption><div class="phone"><img src="img/cap3-en-4.jpg" alt="Squat record: Hugo does 14, best so far, Mia is up next" width="620" height="1348" loading="lazy"></div></figure><figure class="tile"><figcaption><b class="display">Winner<br>takes <span class="neon">all.</span></b><span class="cap">Share the podium to your story</span></figcaption><div class="phone"><img src="img/cap3-en-5.jpg" alt="End-of-game podium: Sam wins with 7 points" width="620" height="1348" loading="lazy"></div></figure><figure class="tile"><figcaption><b class="display">From easy<br>to <span class="neon">brutal.</span></b><span class="cap">Pick your level</span></figcaption><div class="phone"><img src="img/cap4-en-6.jpg" alt="Sweaty home, Classic tab: the players and the Brutal level" width="620" height="1348" loading="lazy"></div></figure><figure class="tile"><figcaption><b class="display">230+ dares.<br><span class="neon">Zero excuses.</span></b><span class="cap">Or build your own session</span></figcaption><div class="phone"><img src="img/cap4-en-7.jpg" alt="Sweaty home, Custom tab: the exercises to pick, squats and side plank ticked" width="620" height="1348" loading="lazy"></div></figure></div>
     <p class="hint">{F("Fais défiler →","Scroll →")}</p>
   </div>
 </section>
@@ -267,7 +267,7 @@ PRIV_EN = f'''
 TERMS_FR = f'''
 <div class="note"><b>Avant de jouer.</b> Sweaty propose des exercices physiques. Joue à ton rythme, dans un espace dégagé, et arrête dès que quelque chose fait mal.</div>
 <h2>L'application</h2>
-<p>Sweaty est un jeu de soirée qui propose des défis sportifs à plusieurs, sur un seul téléphone. Elle est éditée par Matthias Sobrio. En utilisant l'app, tu acceptes ces conditions ainsi que le <a href="https://www.apple.com/legal/internet-services/itunes/dev/stdeula/">contrat de licence standard d'Apple</a> pour les apps achetées sur l'App Store.</p>
+<p>Sweaty est un jeu de sport entre amis : des défis sportifs à plusieurs, sur un seul téléphone. Elle est éditée par Matthias Sobrio. En utilisant l'app, tu acceptes ces conditions ainsi que le <a href="https://www.apple.com/legal/internet-services/itunes/dev/stdeula/">contrat de licence standard d'Apple</a> pour les apps achetées sur l'App Store.</p>
 <h2>Santé et sécurité</h2>
 <ul>
 <li>Sweaty est un jeu, pas un programme d'entraînement ni un avis médical.</li>
@@ -300,7 +300,7 @@ TERMS_FR = f'''
 TERMS_EN = f'''
 <div class="note"><b>Before you play.</b> Sweaty involves physical exercise. Go at your own pace, in a clear space, and stop as soon as something hurts.</div>
 <h2>The app</h2>
-<p>Sweaty is a party game of group workout challenges played on one phone. It is published by Matthias Sobrio. By using the app, you accept these terms and <a href="https://www.apple.com/legal/internet-services/itunes/dev/stdeula/">Apple's Standard License Agreement</a> for apps obtained from the App Store.</p>
+<p>Sweaty is a fitness game for friends: group workout challenges played on one phone. It is published by Matthias Sobrio. By using the app, you accept these terms and <a href="https://www.apple.com/legal/internet-services/itunes/dev/stdeula/">Apple's Standard License Agreement</a> for apps obtained from the App Store.</p>
 <h2>Health and safety</h2>
 <ul>
 <li>Sweaty is a game, not a training program or medical advice.</li>
@@ -372,12 +372,12 @@ SUP_EN = f'''
 # beat (&stay=1 keeps the page up, to look at it). GitHub Pages serves this file at /go.
 def go_page(default_source):
   return head("Sweaty · Bats-nous", "Sweaty · Beat us",
-          "Le party game qui fait suer. Installe-la pour ta prochaine soirée.", "The party game that makes you sweat. Get it for your next night in.") + f'''<div class="go-page">
+          "Le jeu de sport entre amis. Installe-la et défie-les.", "The fitness game for friends. Get it and take them on.") + f'''<div class="go-page">
   {bar()}
   <main class="go">
     <div class="go-art"><img class="go-duo" id="duo" src="img/go3-amy.webp" alt="" width="851" height="1000"></div>
     <h1 class="display"><span data-l="fr">Bats-<span class="hl">nous.</span></span><span data-l="en">Beat <span class="hl">us.</span></span></h1>
-    <p class="go-lead"><span class="hook">{F("Qui craque en premier ?","Who cracks first?")}</span><span class="hook">{F("Prouve-le.","Prove it.")}</span><span class="hook">{F("Le party game qui fait suer.","The party game that makes you sweat.")}</span><span class="hook">{F("Un exo. Maintenant. Qui gagne ?","One move. Right now. Who wins?")}</span><br>{F("Un seul téléphone · 2 à 10 joueurs.","One phone · 2–10 players.")}</p>
+    <p class="go-lead"><span class="hook">{F("Qui craque en premier ?","Who cracks first?")}</span><span class="hook">{F("Prouve-le.","Prove it.")}</span><span class="hook">{F("Le jeu de sport entre amis.","The fitness game for friends.")}</span><span class="hook">{F("Un exo. Maintenant. Qui gagne ?","One move. Right now. Who wins?")}</span><br>{F("Un seul téléphone · 2 à 10 joueurs.","One phone · 2–10 players.")}</p>
     <a id="store" class="store" href="{APP_STORE}" aria-label="App Store">
       <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 2h10a2 2 0 0 1 2 2v16a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2zm0 3v13h10V5H7zm5 14.2a1 1 0 1 0 0 2 1 1 0 0 0 0-2z"/></svg>
       <span><small>{F("Télécharger sur","Download on")}</small><b>{F("l’App Store","the App Store")}</b></span>
