@@ -1,4 +1,4 @@
-@import url('https://fonts.googleapis.com/css2?family=Anton&family=Figtree:wght@500;700;900&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Figtree:wght@500;700;900&display=swap');
 :root{--purple:#5E18F1;--neon:#00FA00;--ink:#121016;--paper:#F6F5F2;--white:#fff;--blue:#0064FF;--orange:#FF5A1F;--sky:#BFE3FF;--muted:#5d5a63;--line:#e3e1dc}
 *{box-sizing:border-box}
 html{-webkit-text-size-adjust:100%}
@@ -17,8 +17,12 @@ html.l-fr [data-l=en],html.l-en [data-l=fr]{display:none!important}
 .langs button{all:unset;cursor:pointer;padding:4px 10px;letter-spacing:.04em}
 html.l-fr .langs [data-set=fr],html.l-en .langs [data-set=en]{background:var(--neon);color:var(--ink)}
 /* hero */
-.display{font-family:Anton,Impact,'Arial Narrow',sans-serif;font-weight:400;text-transform:uppercase;letter-spacing:.005em;line-height:.95}
+/* Titles as in the app and on the store screens (01/12/2026): Figtree Black, tight, the key word in ink on a
+   tilted neon marker. The marker keeps its own space after a word; at the start of a line it hangs into the margin. */
+.display{font-family:Figtree,system-ui,sans-serif;font-weight:900;letter-spacing:-.04em;line-height:1}
 .neon{color:var(--neon)}
+.display .neon{display:inline-block;background:var(--neon);color:var(--ink);padding:.02em .13em .1em;margin:.04em -.13em 0 .02em;border-radius:.16em;transform:rotate(-2deg);line-height:1;text-shadow:none;box-shadow:0 .1em .3em rgba(0,0,0,.35);white-space:nowrap}
+.display br+.neon,.tile b>.neon:first-child{margin-left:-.13em}
 .hero{position:relative;color:#fff;background:var(--ink);overflow:hidden;display:flex;flex-direction:column}
 .hero .bar{order:1;position:relative;z-index:2;width:100%}
 .hero-copy{order:2;position:relative;z-index:2;padding-top:12px;padding-bottom:28px;width:100%}
@@ -37,8 +41,8 @@ html.l-fr .langs [data-set=fr],html.l-en .langs [data-set=en]{background:var(--n
 /* sections */
 section.band{padding:72px 0}
 h2{font-weight:900;font-size:clamp(32px,4.5vw,52px);line-height:1.02;letter-spacing:-.025em;margin:0 0 14px}
-h2.display .nw{white-space:nowrap}
-h2.display{font-weight:400;letter-spacing:.005em;font-size:clamp(42px,6vw,76px);line-height:1.06}
+.display .nw{white-space:nowrap}
+h2.display{font-size:clamp(38px,5vw,64px);line-height:1.08}
 .sub{color:var(--muted);font-size:19px;margin:0 0 36px;max-width:46ch}
 .ink{background:var(--ink);color:#fff}
 .ink .sub{color:#bdb9c4}
@@ -50,7 +54,7 @@ h2.display{font-weight:400;letter-spacing:.005em;font-size:clamp(42px,6vw,76px);
 /* one layout for every tile: title on top, phone at the same height, cut by the tile's bottom edge */
 .tile{margin:0;container-type:inline-size;position:relative;aspect-ratio:1320/2868;overflow:hidden;border-radius:22px;background:var(--ink);box-shadow:0 0 0 1px rgba(255,255,255,.16),0 20px 44px rgba(0,0,0,.55)}
 .tile figcaption{position:absolute;left:8cqw;right:6cqw;top:9cqw}
-.tile figcaption b{display:block;font-size:12cqw;line-height:1.06;color:#fff}
+.tile figcaption b{display:block;font-size:12cqw;line-height:1.08;color:#fff;white-space:nowrap}
 .tile figcaption .cap{display:block;margin-top:3.5cqw;font-weight:900;font-size:4.6cqw;line-height:1.25;color:#fff}
 .tile .phone{position:absolute;left:9cqw;right:9cqw;top:var(--phone-top,52cqw);padding:1.6cqw;border-radius:11cqw;background:#0E0D10;box-shadow:0 4cqw 7cqw rgba(0,0,0,.55),inset 0 0 0 .3cqw #2A282E}
 /* « Plus de 230 défis. » tient sur deux lignes : en français les quatre téléphones descendent d'une ligne, au même niveau. */
@@ -59,7 +63,7 @@ html.l-fr .tile{--phone-top:64cqw}
 .hint{display:none;color:#8e8996;font-size:14px;font-weight:700;margin:6px 0 0}
 .facts{display:grid;grid-template-columns:repeat(2,1fr);gap:16px;margin-top:8px}
 .fact{border:2px solid #34303b;border-radius:24px;padding:22px;color:#d9d6de}
-.fact b{display:block;font-family:Anton,Impact,sans-serif;font-weight:400;font-size:64px;line-height:1;color:var(--neon);margin-bottom:8px}
+.fact b{display:block;font-weight:900;letter-spacing:-.04em;font-size:64px;line-height:1;color:var(--neon);margin-bottom:8px}
 .closing{text-align:center;padding:24px 0 72px}
 .closing h2{margin-bottom:22px}
 /* footer */
@@ -68,7 +72,7 @@ footer .row{display:flex;flex-wrap:wrap;justify-content:space-between;gap:16px;a
 footer nav{display:flex;flex-wrap:wrap;gap:18px;font-weight:700;color:var(--ink)}
 /* document pages */
 .doc-head{background:var(--ink);color:#fff;padding-bottom:40px}
-.doc-head h1{font-family:Anton,Impact,sans-serif;font-weight:400;text-transform:uppercase;font-size:clamp(44px,7vw,80px);line-height:.95;margin:28px 0 12px}
+.doc-head h1{font-weight:900;letter-spacing:-.04em;font-size:clamp(40px,6vw,68px);line-height:1;margin:28px 0 12px}
 .doc-head p{margin:0;opacity:.8}
 .doc{max-width:760px;margin:0 auto;padding:44px 20px 24px}
 .doc h2{font-size:clamp(24px,3vw,30px);margin:40px 0 10px}
@@ -134,8 +138,8 @@ body.home footer nav{color:#fff}
 /* Once the sticker is at its largest, what is left goes above it: the badge stays near the foot. */
 .go-art{flex:1 1 0;min-height:160px;max-height:480px;width:100%;position:relative;margin:auto 0 12px}
 .go-duo{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;filter:drop-shadow(0 18px 28px rgba(0,0,0,.5));transform:rotate(-3deg)}
-.go h1{font-size:clamp(64px,19vw,96px);margin:0 0 16px;line-height:.92}
-.go .hl{background:var(--neon);color:var(--ink);padding:0 .07em;display:inline-block;line-height:.96}
+.go h1{font-size:clamp(56px,16vw,88px);margin:0 0 16px;line-height:1}
+.go .hl{display:inline-block;background:var(--neon);color:var(--ink);padding:.02em .13em .1em;margin:.04em -.13em 0 .02em;border-radius:.16em;transform:rotate(-2deg);line-height:1;box-shadow:0 .1em .3em rgba(0,0,0,.35)}
 .go-lead{font-weight:900;font-size:clamp(17px,4.4vw,24px);line-height:1.3;margin:0 0 28px;color:#fff}
 .go-lead .hook{display:none}.go-lead .hook.on{display:inline}
 .go .store{padding:14px 26px 14px 20px;transition:transform .15s}

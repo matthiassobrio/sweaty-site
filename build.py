@@ -91,7 +91,7 @@ index = head("Sweaty · Le jeu de sport entre amis", "Sweaty · The fitness game
   </picture>
   {bar()}
   <div class="wrap hero-copy">
-    <h1 class="display">{F('Le jeu de sport entre <span class="neon">amis.</span>','The fitness game for <span class="neon">friends.</span>')}</h1>
+    <h1 class="display">{F('<span class="nw">Le jeu</span> <span class="nw">de sport</span> <span class="nw">entre <span class="neon">amis.</span></span>','<span class="nw">The fitness</span> <span class="nw">game for</span> <span class="neon nw">friends.</span>')}</h1>
     <p class="lead">{F("Un seul téléphone · 2 à 10 joueurs","One phone · 2–10 players")}</p>
     {store()}
   </div>
@@ -107,7 +107,7 @@ index = head("Sweaty · Le jeu de sport entre amis", "Sweaty · The fitness game
       <figure class="tile"><figcaption><b class="display">Bats le<br><span class="neon">record.</span></b><span class="cap">Toute la table y passe</span></figcaption><div class="phone"><img src="img/cap3-fr-4.jpg" alt="Record de squats : Hugo en fait 14, meilleur score pour l’instant, à Mia de jouer" width="620" height="1348" loading="lazy"></div></figure>
       <figure class="tile"><figcaption><b class="display">Le gagnant<br>prend <span class="neon">tout.</span></b><span class="cap">Le podium à partager en story</span></figcaption><div class="phone"><img src="img/cap3-fr-5.jpg" alt="Podium de fin de partie : Sam gagne avec 7 points" width="620" height="1348" loading="lazy"></div></figure>
       <figure class="tile"><figcaption><b class="display">De tranquille<br>à <span class="neon">brutal.</span></b><span class="cap">Choisis ton niveau</span></figcaption><div class="phone"><img src="img/cap4-fr-6.jpg" alt="Accueil de Sweaty, onglet Classique : les joueurs et le niveau Brutal" width="620" height="1348" loading="lazy"></div></figure>
-      <figure class="tile"><figcaption><b class="display">Plus de 230 défis.<br><span class="neon">Zéro excuse.</span></b><span class="cap">Ou compose ta propre séance</span></figcaption><div class="phone"><img src="img/cap4-fr-7.jpg" alt="Accueil de Sweaty, onglet Custom : les exercices à choisir, squats et gainage latéral cochés" width="620" height="1348" loading="lazy"></div></figure></div>
+      <figure class="tile"><figcaption><b class="display">Plus de<br>230 défis.<br><span class="neon">Zéro excuse.</span></b><span class="cap">Ou compose ta propre séance</span></figcaption><div class="phone"><img src="img/cap4-fr-7.jpg" alt="Accueil de Sweaty, onglet Custom : les exercices à choisir, squats et gainage latéral cochés" width="620" height="1348" loading="lazy"></div></figure></div>
     <div class="gallery" data-l="en">
       <figure class="tile"><figcaption><b class="display"><span class="neon">Face-off.</span><br>No mercy.</b></figcaption><div class="phone"><img src="img/cap4-en-2.jpg" alt="Duel card: 20 lunges each, Léa vs Sam, first to finish wins" width="620" height="1348" loading="lazy"></div></figure>
       <figure class="tile"><figcaption><b class="display">Who cracks<br><span class="neon">first?</span></b></figcaption><div class="phone"><img src="img/cap4-en-3.jpg" alt="Side plank hold running for 23 seconds: Hugo dropped, Léa, Mia and Sam are still holding" width="620" height="1348" loading="lazy"></div></figure>
@@ -380,7 +380,7 @@ SUP_EN = f'''
 
 # ---------------- go (share links) ----------------
 # A link of ours (a profile's bio, ?s=<source>) lands here. One ink screen, Amy daring
-# the visitor, the dare in Anton, the store badge; the click is counted and the App Store opens after a
+# the visitor, the dare in Figtree with its neon marker, the store badge; the click is counted and the App Store opens after a
 # beat (&stay=1 keeps the page up, to look at it). GitHub Pages serves this file at /go.
 def go_page(default_source):
   return head("Sweaty · Bats-nous", "Sweaty · Beat us",
