@@ -8,7 +8,7 @@ PRIV_UPDATED_FR = "30 novembre 2026"; PRIV_UPDATED_EN = "November 30, 2026"
 # The /go page: a share link's click, counted at PostHog (EU, no cookie) before the App Store.
 POSTHOG_KEY = "phc_oCD946SSkJ4tAKrkd6mvr7YiN2otQcJM7UCzpSbLipkP"   # project 331963 (EU); empty = clicks are not counted
 POSTHOG_HOST = "https://eu.i.posthog.com"
-APPLE_PT = ""      # App Store Connect provider token (App Analytics > Campaigns); empty = no campaign on the store link
+APPLE_PT = "129654780"   # App Store Connect provider token, read on 08/12/2026 from a campaign link generated on Tcho! (same developer account); to be compared with one generated on Sweaty once it is live
 APP_STORE = "https://apps.apple.com/app/id6825698984"
 
 def F(fr, en, tag="span"):
