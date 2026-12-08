@@ -157,7 +157,8 @@ GO_SCRIPT = r'''<script>
   var q = new URLSearchParams(location.search);
   var s = (q.get('s') || '').replace(/[^a-z0-9_-]/gi, '').slice(0, 40) || __DEFAULT__;
   // Apple's campaign token on the store link: installs per source in App Analytics (needs the provider token).
-  var url = STORE + '?mt=8' + (PT ? '&pt=' + encodeURIComponent(PT) + '&ct=' + encodeURIComponent('go-' + s) : '');
+  // Apple reads at most 30 characters of it, so a source longer than 27 is cut here; the cockpit matches on the same cut.
+  var url = STORE + '?mt=8' + (PT ? '&pt=' + encodeURIComponent(PT) + '&ct=' + encodeURIComponent(('go-' + s).slice(0, 30)) : '');
   // One hook drawn at random.
   var hooks = document.querySelectorAll('.go-lead .hook');
   hooks[Math.floor(Math.random() * hooks.length)].className += ' on';
